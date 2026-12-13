@@ -192,3 +192,51 @@ footer {
   font-size: 0.9rem;
   background-color: var(--kart-arka-plan);
 }
+
+.suzgec-cubugu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding: 1rem;
+  background-color: var(--kart-arka-plan);
+  border: 1px solid var(--kenarlik);
+  border-radius: 10px;
+}
+
+.suzgec-cubugu div {
+  display: grid;
+  gap: 0.35rem;
+  flex: 1 1 220px;
+}
+
+.suzgec-cubugu label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.suzgec-cubugu select,
+.suzgec-cubugu input {
+  padding: 0.55rem 0.75rem;
+  font: inherit;
+  border: 1px solid var(--kenarlik);
+  border-radius: 6px;
+}
+
+.suzgec-cubugu select:focus,
+.suzgec-cubugu input:focus {
+  outline: 2px solid var(--ana);
+  outline-offset: 1px;
+  border-color: var(--ana);
+}
+
+#ilanlar li h3 {
+  margin: 0 0 0.5rem;
+  color: var(--ana);
+  font-size: 1.1rem;
+}
+
+#ilanlar li p {
+  margin: 0.35rem 0;
+  font-size: 0.95rem;
+}
