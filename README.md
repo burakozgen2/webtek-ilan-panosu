@@ -1,11 +1,11 @@
 # Staj ve İş İlanı Panosu
 
 **Hazırlayan:** Burak ÖZGEN  
-**GitHub Deposu:** https://github.com/burakozgen2webtek-ilan-panosu
+**GitHub Deposu:** https://github.com/burakozgen2/webtek-ilan-panosu
 **Canlı Site (GitHub Pages):** https://burakozgen2.github.io/webtek-ilan-panosu/  
 **Kullanılan Renk Tonu (`--ton`):** 55
 
-\---
+---
 
 ## Proje Hakkında ve Yapılan Adımlar
 
@@ -21,7 +21,7 @@ Bu proje, ISE-201 Web Teknolojileri dersi kapsamında bölüm öğrencilerine y�
 * **Adım 7 (Başvuracaklarım):** Kullanıcıların ilgilendikleri ilanları listeye ekleyip çıkarabilmeleri ve bu listenin sayfa yenilense dahi `localStorage` üzerinde korunması sağlandı.
 * **Adım 8 (Modüllere Bölmek):** Veri çekme işlemleri `veri.js` dosyasına taşınarak proje ES Modülleri (`import`/`export` ve `type="module"`) yapısına geçirildi.
 
-\---
+---
 
 ## Yapay Zekâ Kullanımı
 

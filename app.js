@@ -1,9 +1,23 @@
+import {
+  ilanlariGetir,
+  ilanlariSuz,
+  favorileriGetir,
+  favoriDegistir,
+} from "./veri.js";
+
 const durumEl = document.getElementById("durum");
 const ilanlarEl = document.getElementById("ilanlar");
 const alanSecimi = document.getElementById("alan");
 const aramaKutusu = document.getElementById("arama");
+const sadeceFavorilerKutusu = document.getElementById("sadece-favoriler");
 
 let tumIlanlar = [];
+let favoriler = favorileriGetir();
+
+function favoriDugmesiniGuncelle(dugme, favorideMi) {
+  dugme.setAttribute("aria-pressed", String(favorideMi));
+  dugme.textContent = favorideMi ? "★ Favorilerde" : "☆ Favoriye ekle";
+}
 
 function ilanKartiOlustur(ilan) {
   const li = document.createElement("li");
@@ -20,21 +34,29 @@ function ilanKartiOlustur(ilan) {
   const sonBasvuru = document.createElement("p");
   sonBasvuru.textContent = `Son başvuru: ${ilan.sonBasvuru}`;
 
-  li.append(baslik, firma, aciklama, sonBasvuru);
+  const favoriDugme = document.createElement("button");
+  favoriDugme.type = "button";
+  favoriDugme.className = "favori-dugme";
+  favoriDugmesiniGuncelle(favoriDugme, favoriler.includes(ilan.id));
+
+  favoriDugme.addEventListener("click", () => {
+    favoriler = favoriDegistir(ilan.id);
+    favoriDugmesiniGuncelle(favoriDugme, favoriler.includes(ilan.id));
+    if (sadeceFavorilerKutusu.checked) {
+      filtreleVeCiz();
+    }
+  });
+
+  li.append(baslik, firma, aciklama, sonBasvuru, favoriDugme);
   return li;
 }
 
 function filtreleVeCiz() {
-  const secilenAlan = alanSecimi.value;
-  const aranan = aramaKutusu.value.trim().toLocaleLowerCase("tr");
-
-  const suzulmus = tumIlanlar.filter((ilan) => {
-    const alanUygun = secilenAlan === "" || ilan.alan === secilenAlan;
-    const aramaUygun =
-      aranan === "" ||
-      ilan.pozisyon.toLocaleLowerCase("tr").includes(aranan) ||
-      ilan.firma.toLocaleLowerCase("tr").includes(aranan);
-    return alanUygun && aramaUygun;
+  const suzulmus = ilanlariSuz(tumIlanlar, {
+    alan: alanSecimi.value,
+    arama: aramaKutusu.value,
+    sadeceFavoriler: sadeceFavorilerKutusu.checked,
+    favoriler,
   });
 
   ilanlarEl.innerHTML = "";
@@ -60,11 +82,7 @@ async function ilanlariYukle() {
   durumEl.textContent = "İlanlar yükleniyor...";
 
   try {
-    const yanit = await fetch("ilanlar.json");
-    if (!yanit.ok) {
-      throw new Error(`İlanlar yüklenemedi (HTTP ${yanit.status}).`);
-    }
-    tumIlanlar = await yanit.json();
+    tumIlanlar = await ilanlariGetir();
     filtreleVeCiz();
   } catch (hata) {
     durumEl.dataset.durum = "hata";
@@ -74,5 +92,6 @@ async function ilanlariYukle() {
 
 alanSecimi.addEventListener("change", filtreleVeCiz);
 aramaKutusu.addEventListener("input", filtreleVeCiz);
+sadeceFavorilerKutusu.addEventListener("change", filtreleVeCiz);
 
 ilanlariYukle();

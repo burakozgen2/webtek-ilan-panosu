@@ -240,3 +240,37 @@ footer {
   margin: 0.35rem 0;
   font-size: 0.95rem;
 }
+
+.suzgec-cubugu .suzgec-onay {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 0 1 auto;
+  align-self: end;
+  padding-bottom: 0.45rem;
+}
+
+.suzgec-cubugu .suzgec-onay input[type="checkbox"] {
+  accent-color: var(--ana);
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.favori-dugme {
+  margin-top: 0.75rem;
+  padding: 0.45rem 0.85rem;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ana);
+  background-color: var(--ana-acik);
+  border: 1px solid var(--ana);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.favori-dugme[aria-pressed="true"] {
+  color: #ffffff;
+  background-color: var(--ana);
+}
