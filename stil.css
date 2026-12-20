@@ -256,7 +256,7 @@ footer {
   height: 1.1rem;
 }
 
-.favori-dugme {
+.basvur {
   margin-top: 0.75rem;
   padding: 0.45rem 0.85rem;
   font: inherit;
@@ -270,7 +270,7 @@ footer {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.favori-dugme[aria-pressed="true"] {
+.basvur[aria-pressed="true"] {
   color: #ffffff;
   background-color: var(--ana);
 }

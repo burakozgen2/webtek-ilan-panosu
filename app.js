@@ -10,13 +10,20 @@ const ilanlarEl = document.getElementById("ilanlar");
 const alanSecimi = document.getElementById("alan");
 const aramaKutusu = document.getElementById("arama");
 const sadeceFavorilerKutusu = document.getElementById("sadece-favoriler");
+const listeSayisiEl = document.getElementById("liste-sayisi");
 
 let tumIlanlar = [];
 let favoriler = favorileriGetir();
 
+function listeSayisiniGuncelle() {
+  if (listeSayisiEl) {
+    listeSayisiEl.textContent = `Başvuracaklarım: ${favoriler.length}`;
+  }
+}
+
 function favoriDugmesiniGuncelle(dugme, favorideMi) {
   dugme.setAttribute("aria-pressed", String(favorideMi));
-  dugme.textContent = favorideMi ? "★ Favorilerde" : "☆ Favoriye ekle";
+  dugme.textContent = favorideMi ? "Listemden çıkar" : "Listeme ekle";
 }
 
 function ilanKartiOlustur(ilan) {
@@ -36,12 +43,13 @@ function ilanKartiOlustur(ilan) {
 
   const favoriDugme = document.createElement("button");
   favoriDugme.type = "button";
-  favoriDugme.className = "favori-dugme";
+  favoriDugme.className = "basvur";
   favoriDugmesiniGuncelle(favoriDugme, favoriler.includes(ilan.id));
 
   favoriDugme.addEventListener("click", () => {
     favoriler = favoriDegistir(ilan.id);
     favoriDugmesiniGuncelle(favoriDugme, favoriler.includes(ilan.id));
+    listeSayisiniGuncelle();
     if (sadeceFavorilerKutusu.checked) {
       filtreleVeCiz();
     }
@@ -94,4 +102,5 @@ alanSecimi.addEventListener("change", filtreleVeCiz);
 aramaKutusu.addEventListener("input", filtreleVeCiz);
 sadeceFavorilerKutusu.addEventListener("change", filtreleVeCiz);
 
+listeSayisiniGuncelle();
 ilanlariYukle();

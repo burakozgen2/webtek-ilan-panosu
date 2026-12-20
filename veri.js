@@ -1,4 +1,4 @@
-const FAVORI_ANAHTARI = "favoriler";
+const FAVORI_ANAHTARI = "basvuracaklarim";
 
 export async function ilanlariGetir() {
   const yanit = await fetch("ilanlar.json");
